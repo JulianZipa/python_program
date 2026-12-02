@@ -4,6 +4,7 @@
 #Codigo Fuente: Autoría Propia
 
 #---------------------------------- Matriz de Articulos ----------------------------------
+
 inventario = [
     ["A01", "Play Station 5", 12, 50],
     ["A02", "Xbox Series X", 7, 50],
@@ -13,9 +14,18 @@ inventario = [
 ]
 
 #---------------------------------- Modulos ----------------------------------
+
 def pedido(stock_actual, stock_minimo):
     if stock_actual < stock_minimo:
         cantidad_requerida = stock_minimo - stock_actual
         return cantidad_requerida
     else:
         return 0
+    
+#---------------------------------- Ciclo de Codigo ----------------------------------
+for articulo in inventario:
+    cantidad_requerida = pedido(articulo[2], articulo[3])
+    if cantidad_requerida > 0:
+        print(f"No se necesitan pedir unidades de {articulo[1]}")
+    else:
+        print(f"Se necesitan pedir {cantidad_requerida} unidades de {articulo[1]}")
