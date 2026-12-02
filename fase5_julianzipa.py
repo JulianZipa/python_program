@@ -23,9 +23,10 @@ def pedido(stock_actual, stock_minimo):
         return 0
     
 #---------------------------------- Ciclo de Codigo ----------------------------------
+
 for articulo in inventario:
     cantidad_requerida = pedido(articulo[2], articulo[3])
     if cantidad_requerida > 0:
-        print(f"No se necesitan pedir unidades de {articulo[1]}")
-    else:
         print(f"Se necesitan pedir {cantidad_requerida} unidades de {articulo[1]}")
+    else:
+        print(f"No se necesitan pedir unidades de {articulo[1]}")
